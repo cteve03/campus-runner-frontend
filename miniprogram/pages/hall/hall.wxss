@@ -1,0 +1,82 @@
+.hall-page {
+  padding-bottom: 40rpx;
+}
+
+.hall-intro {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  margin: 22rpx 36rpx 24rpx;
+  padding: 26rpx;
+  background: #FFFFFF;
+  border-radius: 36rpx;
+  box-shadow: 0 12rpx 36rpx rgba(120, 72, 36, 0.06);
+}
+
+.hall-intro-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 84rpx;
+  height: 84rpx;
+  color: #FFFFFF;
+  background: #2D211A;
+  border-radius: 28rpx;
+  font-size: 44rpx;
+}
+
+.hall-intro-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.hall-intro-title {
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.hall-intro-sub {
+  color: #9B8C81;
+  font-size: 21rpx;
+}
+
+.role-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin: 0 36rpx 24rpx;
+  padding: 20rpx 24rpx;
+  color: #8A5C35;
+  background: #FFF4E9;
+  border: 1rpx solid #FFE5D2;
+  border-radius: 28rpx;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.role-note-runner {
+  color: #2C7A5B;
+  background: #EDF8F2;
+  border-color: #D7F0E2;
+}
+
+.role-note-icon {
+  flex-shrink: 0;
+}
+
+.role-note-text {
+  flex: 1;
+  min-width: 240rpx;
+}
+
+.list-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4rpx 40rpx 20rpx;
+  color: #9B8C81;
+  font-size: 21rpx;
+  font-weight: 600;
+}

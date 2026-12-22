@@ -1,0 +1,47 @@
+<view class="page messages-page">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在加载消息…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">消息加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <block wx:if="{{items.length}}">
+      <view class="messages-summary">
+        <view class="messages-summary-dot"></view>
+        <text>订单动态已全部标为已读</text>
+      </view>
+      <view class="message-list">
+        <view
+          class="message-item"
+          wx:for="{{items}}"
+          wx:key="id"
+          data-order-id="{{item.orderId}}"
+          bindtap="onMessageTap"
+          hover-class="message-hover"
+        >
+          <view class="message-icon">{{item.icon}}</view>
+          <view class="message-copy">
+            <text class="message-text">{{item.text}}</text>
+            <text class="message-meta">{{item.createdText}}{{item.orderTitle ? ' · ' + item.orderTitle : ''}}</text>
+          </view>
+          <text class="message-chevron">›</text>
+        </view>
+      </view>
+    </block>
+    <empty-state
+      wx:else
+      emoji="🔔"
+      title="暂时没有消息"
+      desc="发布或接单后，订单动态会出现在这里。"
+      action-text="去首页看看"
+      bind:action="onEmptyAction"
+    />
+  </block>
+</view>

@@ -1,0 +1,180 @@
+<view class="page detail-page {{hasActionBar ? 'with-action-bar' : ''}}">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在加载需求详情…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">详情加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="status-strip status-{{order.statusTone}}">
+      <view class="status-orb">{{statusIcon}}</view>
+      <view class="status-copy">
+        <text class="status-label">{{order.statusLabel}}</text>
+        <text class="status-hint">{{order.statusHint}}{{order.runnerName ? ' · 跑腿员 ' + order.runnerName : ''}}</text>
+      </view>
+    </view>
+
+    <view class="detail-hero">
+      <view class="detail-hero-head">
+        <view class="detail-icon type-tone-{{order.typeTone}}">{{order.typeEmoji}}</view>
+        <view class="detail-title-wrap">
+          <text class="detail-title">{{order.title}}</text>
+          <text class="detail-meta">订单号 {{order.orderNo}} · {{order.createdText}} 发布</text>
+        </view>
+      </view>
+      <view class="detail-reward">
+        <text class="detail-reward-label">跑腿酬劳</text>
+        <text class="detail-reward-value">{{order.moneyText}}</text>
+      </view>
+    </view>
+
+    <view class="detail-body">
+      <view class="section-card">
+        <view class="section-heading">取送路线</view>
+        <view class="route-item">
+          <view class="route-node start">取</view>
+          <view class="route-copy">
+            <text class="route-caption">取件 / 集合</text>
+            <text class="route-place">{{order.pickup}}</text>
+          </view>
+        </view>
+        <view class="route-vertical"></view>
+        <view class="route-item">
+          <view class="route-node end">送</view>
+          <view class="route-copy">
+            <text class="route-caption">送达 / 完成</text>
+            <text class="route-place">{{order.destination}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card" wx:if="{{order.images.length}}">
+        <view class="section-heading">补充图片</view>
+        <view class="image-grid">
+          <image
+            wx:for="{{order.images}}"
+            wx:key="*this"
+            class="detail-image"
+            src="{{item}}"
+            mode="aspectFill"
+            data-current="{{item}}"
+            bindtap="onPreviewImage"
+          />
+        </view>
+      </view>
+
+      <view class="section-card" wx:if="{{order.note}}">
+        <view class="section-heading">需求备注</view>
+        <text class="note-text" user-select="true">{{order.note}}</text>
+      </view>
+
+      <view class="section-card">
+        <view class="section-heading">联系与参与</view>
+        <view class="person-row">
+          <view class="mini-avatar">{{order.publisherAvatar}}</view>
+          <view class="person-copy">
+            <text class="person-name">{{order.publisherName}}</text>
+            <text class="person-role">发布者{{order.publisherCollege ? ' · ' + order.publisherCollege : ''}}</text>
+          </view>
+        </view>
+        <view class="person-row" wx:if="{{order.runnerName}}">
+          <view class="mini-avatar runner-avatar">{{order.runnerAvatar}}</view>
+          <view class="person-copy">
+            <text class="person-name">{{order.runnerName}}</text>
+            <text class="person-role">接单跑腿员</text>
+          </view>
+        </view>
+        <view class="contact-box {{order.contactHidden ? 'locked' : ''}}">
+          <block wx:if="{{order.contactHidden}}">
+            <text>🔒 接单后可查看发布者联系方式</text>
+          </block>
+          <block wx:else>
+            <text class="contact-label">联系方式</text>
+            <text class="contact-value" user-select="true">{{order.contact}}</text>
+          </block>
+        </view>
+      </view>
+
+      <view class="role-gate" wx:if="{{showRoleGate}}">
+        <view class="role-gate-copy">
+          <text class="role-gate-title">想接这个单？</text>
+          <text class="role-gate-desc">切换到跑腿员身份后，就可以接单并查看联系方式。</text>
+        </view>
+        <view class="btn btn-primary btn-small" bindtap="onSwitchRunner" hover-class="tap-hover">切换为跑腿员</view>
+      </view>
+      <view class="detail-note" wx:if="{{ownPendingNote}}">这是你自己发布的需求，不能接自己的单。</view>
+
+      <view class="section-card">
+        <view class="section-heading">订单进度</view>
+        <view
+          class="timeline-item {{step.done ? 'done' : 'waiting'}} {{step.tone === 'cancelled' ? 'cancelled' : ''}}"
+          wx:for="{{order.timeline}}"
+          wx:for-item="step"
+          wx:key="key"
+        >
+          <view class="timeline-dot">{{step.done ? '✓' : ''}}</view>
+          <view class="timeline-copy">
+            <text class="timeline-label">{{step.label}}</text>
+            <text class="timeline-desc">{{step.desc}}</text>
+            <text class="timeline-time">{{step.time || '等待中'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-card">
+        <view class="section-heading">订单评价</view>
+        <block wx:if="{{order.reviews.length}}">
+          <view class="review-item" wx:for="{{order.reviews}}" wx:key="id">
+            <view class="review-head">
+              <view class="review-who">
+                <text class="review-name">{{item.nickname}}</text>
+                <text class="review-role">{{item.roleLabel}}</text>
+              </view>
+              <text class="review-stars">{{item.starsText}}</text>
+            </view>
+            <text class="review-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+            <text class="review-time">{{item.createdText}}</text>
+          </view>
+        </block>
+        <text class="review-empty" wx:else>订单完成后，发布者可以在这里评价跑腿员。</text>
+      </view>
+    </view>
+
+    <action-bar actions="{{order.actions}}" order-id="{{order.id}}" bind:action="onAction" />
+  </block>
+
+  <view class="review-mask" wx:if="{{reviewVisible}}" bindtap="closeReview">
+    <view class="review-modal" catchtap="noop">
+      <text class="review-kicker">发布者评价</text>
+      <text class="review-title">给这次跑腿服务打个分</text>
+      <text class="review-sub">你的评价会帮助其他同学了解跑腿员的接单与送达服务。</text>
+      <view class="review-star-row">
+        <text
+          wx:for="{{reviewStars}}"
+          wx:key="*this"
+          class="review-star {{item <= reviewScore ? 'active' : ''}}"
+          data-score="{{item}}"
+          bindtap="onReviewStar"
+        >★</text>
+      </view>
+      <text class="review-label">{{reviewLabel}}</text>
+      <textarea
+        class="review-input"
+        value="{{reviewComment}}"
+        maxlength="200"
+        placeholder="评价接单/送达速度和沟通体验（选填）"
+        bindinput="onReviewInput"
+      ></textarea>
+      <view class="review-actions">
+        <view class="review-btn ghost" bindtap="closeReview">取消</view>
+        <view class="review-btn primary {{reviewSubmitting ? 'disabled' : ''}}" bindtap="submitReview">{{reviewSubmitting ? '提交中…' : '提交评价'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

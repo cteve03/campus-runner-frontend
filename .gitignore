@@ -1,0 +1,14 @@
+node_modules/
+server/data/store.json
+server/data/uploads/
+server/data/*.tmp
+tools/_shots/
+tools/_preview-home.png
+tools/tools/
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+project.private.config.json

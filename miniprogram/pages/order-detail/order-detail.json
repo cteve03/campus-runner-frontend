@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "需求详情",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "action-bar": "/components/action-bar/action-bar"
+  }
+}

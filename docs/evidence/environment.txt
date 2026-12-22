@@ -1,0 +1,13 @@
+橙风跑腿 · 实验四开发环境记录
+记录时间：2026-12-23 00:20:00 +08:00
+操作系统：Microsoft Windows NT 10.0.26300.0（Windows 11）
+屏幕：2560×1600，单显示器
+Node.js：v24.12.0
+npm：11.6.2
+Python：Python 3.10.6（Pillow 用于生成演示图片和结构图）
+Git：git version 2.50.0.windows.2
+Chrome：159.0.8154.108（Playwright 使用）
+playwright-core：1.66.1
+微信开发者工具：2.02.2612010 Stable（已安装并登录）
+小程序 AppID：微信测试号 wx2966a7a55053a639（AppSecret 未写入项目或证据）
+真机：Android 手机，1080×2400 截图，微信测试号预览并开启调试；型号/系统/微信版本未记录

@@ -1,0 +1,41 @@
+<view class="card" bindtap="onOpen" hover-class="card-hover">
+  <view class="card-head">
+    <view class="type-icon tone-{{order.typeTone}}">
+      <text>{{order.typeEmoji}}</text>
+    </view>
+    <view class="head-main">
+      <text class="card-title">{{order.title}}</text>
+      <text class="card-meta">{{order.publisherName}} · {{order.createdText}} 发布<text wx:if="{{order.runnerName}}"> · {{order.runnerName}} 已接单</text></text>
+    </view>
+    <status-tag status="{{order.status}}" />
+  </view>
+
+  <view class="route-box">
+    <view class="route-line">
+      <view class="route-dot start"></view>
+      <text class="route-text">{{order.pickup}}</text>
+    </view>
+    <view class="route-line">
+      <view class="route-dot end"></view>
+      <text class="route-text">{{order.destination}}</text>
+    </view>
+  </view>
+
+  <view class="card-foot">
+    <view class="reward">
+      <text class="reward-symbol">¥</text>
+      <text class="reward-value">{{order.rewardText}}</text>
+      <text class="reward-label">酬劳</text>
+    </view>
+    <view class="card-actions" wx:if="{{showActions && order.actions.length}}">
+      <view
+        wx:for="{{order.actions}}"
+        wx:key="key"
+        class="action-btn action-{{item.variant}}"
+        data-key="{{item.key}}"
+        catchtap="onAction"
+      >{{item.label}}</view>
+    </view>
+    <text class="view-hint" wx:else>查看详情 ›</text>
+  </view>
+</view>

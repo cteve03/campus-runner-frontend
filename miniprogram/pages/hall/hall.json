@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "接单大厅",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "usingComponents": {
+    "order-card": "/components/order-card/order-card",
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

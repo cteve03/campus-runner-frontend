@@ -1,0 +1,66 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 48rpx 60rpx;
+  text-align: center;
+}
+
+.empty-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 230rpx;
+  height: 190rpx;
+  margin-bottom: 26rpx;
+}
+
+.empty-blob {
+  position: absolute;
+  width: 190rpx;
+  height: 150rpx;
+  background: #FFE9DA;
+  border-radius: 44% 56% 55% 45% / 50% 42% 58% 50%;
+  transform: rotate(-8deg);
+}
+
+.empty-emoji {
+  position: relative;
+  font-size: 86rpx;
+  line-height: 1;
+}
+
+.empty-title {
+  margin-bottom: 12rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #2C211B;
+}
+
+.empty-desc {
+  max-width: 480rpx;
+  margin-bottom: 30rpx;
+  color: #9B8C81;
+  font-size: 23rpx;
+  line-height: 1.65;
+}
+
+.empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76rpx;
+  padding: 0 36rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF7E48, #FF5B27);
+  border-radius: 999rpx;
+  box-shadow: 0 14rpx 30rpx rgba(255, 91, 39, 0.22);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.empty-hover {
+  opacity: 0.86;
+  transform: scale(0.985);
+}

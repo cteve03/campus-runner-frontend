@@ -1,0 +1,1 @@
+<view class="status-tag status-{{tone}} size-{{size}}">{{label}}</view>

@@ -1,0 +1,68 @@
+<view class="page orders-page">
+  <view class="orders-top">
+    <view class="orders-meta">
+      <text class="orders-meta-text">{{scope === 'published' ? '看看你发布的需求进度' : '看看你接下的跑腿任务'}}</text>
+      <view class="refresh-btn" bindtap="onRefreshTap" hover-class="tap-hover">↻ 刷新</view>
+    </view>
+
+    <view class="segmented">
+      <view
+        class="segmented-item {{scope === 'published' ? 'active' : ''}}"
+        data-scope="published"
+        bindtap="onScopeTap"
+      >我发布的</view>
+      <view
+        class="segmented-item {{scope === 'accepted' ? 'active' : ''}}"
+        data-scope="accepted"
+        bindtap="onScopeTap"
+      >我接的单</view>
+    </view>
+
+    <view class="status-tabs">
+      <view
+        wx:for="{{statusFilters}}"
+        wx:key="key"
+        class="status-tab {{status === item.key ? 'active' : ''}}"
+        data-status="{{item.key}}"
+        bindtap="onStatusTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在加载订单…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">订单加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <block wx:if="{{items.length}}">
+      <order-card
+        wx:for="{{items}}"
+        wx:key="id"
+        order="{{item}}"
+        bind:open="onOrderOpen"
+        bind:action="onCardAction"
+      />
+      <view class="list-foot">
+        <text wx:if="{{loadingMore}}">加载中…</text>
+        <text wx:elif="{{hasMore}}">上拉加载更多</text>
+        <text wx:else>已经到底啦 · 共 {{total}} 单</text>
+      </view>
+    </block>
+    <empty-state
+      wx:else
+      emoji="{{empty.emoji}}"
+      title="{{empty.title}}"
+      desc="{{empty.desc}}"
+      action-text="{{empty.actionText}}"
+      bind:action="onEmptyAction"
+    />
+  </block>
+</view>

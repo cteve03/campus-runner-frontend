@@ -1,0 +1,49 @@
+.action-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 20rpx 36rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1rpx solid #F3E7DD;
+  box-shadow: 0 -16rpx 42rpx rgba(95, 58, 30, 0.06);
+}
+
+.action-bar-inner {
+  display: flex;
+  gap: 18rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 92rpx;
+  border-radius: 30rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.action-primary {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF7E48, #FF5B27);
+  box-shadow: 0 14rpx 32rpx rgba(255, 91, 39, 0.24);
+}
+
+.action-danger {
+  color: #C9473A;
+  background: #FFEAE7;
+}
+
+.action-secondary {
+  color: #E95524;
+  background: #FFFFFF;
+  border: 2rpx solid #EADACA;
+}
+
+.action-hover {
+  opacity: 0.86;
+  transform: scale(0.985);
+}

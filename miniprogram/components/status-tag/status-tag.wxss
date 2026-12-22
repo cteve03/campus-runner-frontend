@@ -1,0 +1,38 @@
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 48rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-tag.size-small {
+  height: 40rpx;
+  padding: 0 14rpx;
+  font-size: 19rpx;
+}
+
+.status-pending {
+  color: #B46A0B;
+  background: #FFF3DE;
+}
+
+.status-ongoing {
+  color: #3266D9;
+  background: #EAF2FF;
+}
+
+.status-completed {
+  color: #1B8E63;
+  background: #E7F7EF;
+}
+
+.status-cancelled {
+  color: #8B7F75;
+  background: #F2EFEC;
+}

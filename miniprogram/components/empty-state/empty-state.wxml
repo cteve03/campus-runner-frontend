@@ -1,0 +1,9 @@
+<view class="empty">
+  <view class="empty-illustration">
+    <view class="empty-blob"></view>
+    <text class="empty-emoji">{{emoji}}</text>
+  </view>
+  <text class="empty-title">{{title}}</text>
+  <text class="empty-desc" wx:if="{{desc}}">{{desc}}</text>
+  <view class="empty-action" wx:if="{{actionText}}" bindtap="onAction" hover-class="empty-hover">{{actionText}}</view>
+</view>

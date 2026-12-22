@@ -1,0 +1,194 @@
+<view class="page publish-page">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在打开发布表单…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">发布页加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="publish-tip">
+      <text class="publish-tip-icon">💡</text>
+      <text>{{user.nickname || '同学'}}，写清楚地点和酬劳，会更快被接单。</text>
+    </view>
+
+    <view class="banner" wx:if="{{banner}}">
+      <text class="banner-text">⚠️ {{banner}}</text>
+      <view class="banner-retry" bindtap="onSubmit">再试一次</view>
+    </view>
+
+    <view class="form-card">
+      <view class="field">
+        <view class="field-label">需求类型 <text class="required">*</text></view>
+        <view class="type-picker">
+          <view
+            wx:for="{{types}}"
+            wx:key="key"
+            class="type-option {{draft.type === item.key ? 'active' : ''}}"
+            data-type="{{item.key}}"
+            bindtap="onSelectType"
+          >
+            <view class="type-option-icon type-tone-{{item.tone}}">{{item.emoji}}</view>
+            <text class="type-option-label">{{item.short}}</text>
+          </view>
+        </view>
+        <view class="field-error" wx:if="{{errors.type}}">{{errors.type}}</view>
+      </view>
+
+      <view class="field {{errors.pickup ? 'has-error' : ''}}">
+        <view class="field-label">取件地点 <text class="required">*</text></view>
+        <view class="input-wrap">
+          <text class="input-prefix">取</text>
+          <input
+            class="text-input"
+            data-field="pickup"
+            value="{{draft.pickup}}"
+            placeholder="例如：东区菜鸟驿站"
+            maxlength="40"
+            bindinput="onInput"
+          />
+        </view>
+        <view class="field-error" wx:if="{{errors.pickup}}">{{errors.pickup}}</view>
+      </view>
+
+      <view class="swap-line">
+        <view class="swap-line-bar"></view>
+        <view class="swap-btn" bindtap="onSwapRoute">⇅ 交换地点</view>
+        <view class="swap-line-bar"></view>
+      </view>
+
+      <view class="field {{errors.destination ? 'has-error' : ''}}">
+        <view class="field-label">送达地点 <text class="required">*</text></view>
+        <view class="input-wrap">
+          <text class="input-prefix prefix-end">送</text>
+          <input
+            class="text-input"
+            data-field="destination"
+            value="{{draft.destination}}"
+            placeholder="例如：3 号宿舍楼 502"
+            maxlength="40"
+            bindinput="onInput"
+          />
+        </view>
+        <view class="field-error" wx:if="{{errors.destination}}">{{errors.destination}}</view>
+      </view>
+    </view>
+
+    <view class="form-card">
+      <view class="field {{errors.reward ? 'has-error' : ''}}">
+        <view class="field-label">跑腿酬劳 <text class="required">*</text></view>
+        <view class="reward-row">
+          <view class="input-wrap reward-wrap">
+            <text class="reward-prefix">¥</text>
+            <input
+              class="text-input"
+              data-field="reward"
+              value="{{draft.reward}}"
+              placeholder="0.00"
+              type="digit"
+              maxlength="6"
+              bindinput="onInput"
+            />
+          </view>
+          <text class="reward-hint">建议 5~10 元，更容易被接单</text>
+        </view>
+        <view class="quick-rewards">
+          <view
+            wx:for="{{quickRewards}}"
+            wx:key="value"
+            class="quick-chip {{draft.reward === item.value ? 'active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onPickReward"
+          >{{item.label}}</view>
+        </view>
+        <view class="field-error" wx:if="{{errors.reward}}">{{errors.reward}}</view>
+      </view>
+
+      <view class="field {{errors.note ? 'has-error' : ''}}">
+        <view class="field-label">备注 <text class="field-optional">选填</text></view>
+        <textarea
+          class="text-area"
+          data-field="note"
+          value="{{draft.note}}"
+          placeholder="取件码、口味、时间要求……说清楚能少跑冤枉路"
+          maxlength="120"
+          bindinput="onInput"
+        ></textarea>
+        <view class="char-count">{{noteCount}}/120</view>
+        <view class="field-error" wx:if="{{errors.note}}">{{errors.note}}</view>
+      </view>
+
+      <view class="field {{errors.images ? 'has-error' : ''}}">
+        <view class="field-label">补充图片 <text class="field-optional">选填 · 最多 3 张</text></view>
+        <view class="upload-grid">
+          <view class="upload-item" wx:for="{{draft.images}}" wx:key="*this">
+            <image
+              class="upload-image"
+              src="{{item}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              bindtap="onPreviewImage"
+            />
+            <view class="upload-remove" data-index="{{index}}" catchtap="onRemoveImage">×</view>
+          </view>
+          <view class="upload-item upload-loading" wx:if="{{uploadingCount > 0}}">
+            <view class="spinner upload-spinner"></view>
+            <text>上传中…</text>
+          </view>
+          <view
+            class="upload-add"
+            wx:if="{{uploadingCount === 0 && draft.images.length < 3}}"
+            bindtap="onAddImages"
+          >
+            <text class="upload-plus">＋</text>
+            <text>添加图片</text>
+          </view>
+        </view>
+        <view class="field-hint">支持 JPG、PNG、GIF、WEBP，单张不超过 5MB</view>
+        <view class="field-error" wx:if="{{errors.images}}">{{errors.images}}</view>
+      </view>
+
+      <view class="field {{errors.contact ? 'has-error' : ''}}">
+        <view class="field-label">联系方式 <text class="required">*</text></view>
+        <view class="input-wrap">
+          <text class="input-prefix">☎</text>
+          <input
+            class="text-input"
+            data-field="contact"
+            value="{{draft.contact}}"
+            placeholder="手机号或微信号，方便跑腿员联系你"
+            maxlength="30"
+            bindinput="onInput"
+          />
+        </view>
+        <view class="field-error" wx:if="{{errors.contact}}">{{errors.contact}}</view>
+      </view>
+
+      <view class="privacy-note">
+        <text>🔒 联系方式只在订单被接单后向接单跑腿员展示。</text>
+      </view>
+    </view>
+
+    <view class="draft-note">
+      <view class="draft-dot"></view>
+      <text>草稿会自动保存在本机，网络中断也不会丢。</text>
+    </view>
+  </block>
+
+  <view class="publish-footer" wx:if="{{!loading && !error}}">
+    <view class="publish-footer-info">
+      <text>跑腿酬劳</text>
+      <text class="publish-footer-reward">{{rewardDisplay}}</text>
+    </view>
+    <view
+      class="publish-submit {{submitting || uploadingCount > 0 ? 'disabled' : ''}}"
+      bindtap="onSubmit"
+      hover-class="tap-hover"
+    >{{submitting ? '发布中…' : (uploadingCount > 0 ? '图片上传中…' : '发布需求')}}</view>
+  </view>
+</view>

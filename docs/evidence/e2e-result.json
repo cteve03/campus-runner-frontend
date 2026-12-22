@@ -1,0 +1,205 @@
+{
+  "tool": "playwright-core",
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "mode": "H5 调试版（手机视口 390×844，DPR 2）",
+  "checks": [
+    {
+      "name": "自动登录后进入普通用户首页",
+      "ok": true
+    },
+    {
+      "name": "首页展示四个需求类型入口",
+      "ok": true
+    },
+    {
+      "name": "首页展示进行中订单",
+      "ok": true
+    },
+    {
+      "name": "订单列表默认展示我发布的需求",
+      "ok": true
+    },
+    {
+      "name": "待接单订单显示取消按钮",
+      "ok": true
+    },
+    {
+      "name": "进行中订单提供查看详情入口",
+      "ok": true
+    },
+    {
+      "name": "未接单时展示空态与去接单大厅引导",
+      "ok": true
+    },
+    {
+      "name": "个人中心展示全局未读数",
+      "ok": true
+    },
+    {
+      "name": "个人中心可切换身份",
+      "ok": true
+    },
+    {
+      "name": "切换为跑腿员成功",
+      "ok": true
+    },
+    {
+      "name": "跑腿员进入接单大厅可看到待接需求",
+      "ok": true
+    },
+    {
+      "name": "接单大厅对跑腿员展示接单按钮",
+      "ok": true
+    },
+    {
+      "name": "跑腿员打开待接单需求详情",
+      "ok": true
+    },
+    {
+      "name": "详情页按角色展示立即接单按钮",
+      "ok": true
+    },
+    {
+      "name": "未接单时联系方式隐藏",
+      "ok": true
+    },
+    {
+      "name": "POST /api/orders/:id/accept 返回 200",
+      "ok": true
+    },
+    {
+      "name": "接单后订单状态变为进行中",
+      "ok": true
+    },
+    {
+      "name": "接单后展示发布者联系方式",
+      "ok": true
+    },
+    {
+      "name": "接单后底部动作变为标记完成",
+      "ok": true
+    },
+    {
+      "name": "接单后“我接的单”出现该订单",
+      "ok": true
+    },
+    {
+      "name": "订单标题与服务端接单结果一致",
+      "ok": true
+    },
+    {
+      "name": "列表卡片展示进行中状态与标记完成按钮",
+      "ok": true
+    },
+    {
+      "name": "POST /api/orders/:id/complete 返回 200",
+      "ok": true
+    },
+    {
+      "name": "完成后跑腿员端不显示评价按钮",
+      "ok": true
+    },
+    {
+      "name": "切回普通用户成功",
+      "ok": true
+    },
+    {
+      "name": "发布者可在已完成订单上评价跑腿员",
+      "ok": true
+    },
+    {
+      "name": "评价弹窗包含 5 颗星和输入框",
+      "ok": true
+    },
+    {
+      "name": "POST /api/orders/:id/review 返回 200",
+      "ok": true
+    },
+    {
+      "name": "发布者评价后订单上不再显示评价按钮",
+      "ok": true
+    },
+    {
+      "name": "图片上传成功并显示预览",
+      "ok": true
+    },
+    {
+      "name": "草稿表单已自动保存",
+      "ok": true
+    },
+    {
+      "name": "POST /api/orders 返回 201",
+      "ok": true
+    },
+    {
+      "name": "发布成功后跳转新订单详情",
+      "ok": true
+    },
+    {
+      "name": "新订单初始状态为待接单",
+      "ok": true
+    },
+    {
+      "name": "新订单详情展示发布者联系方式",
+      "ok": true
+    },
+    {
+      "name": "新订单图片可加载",
+      "ok": true
+    },
+    {
+      "name": "发布成功后草稿被清理",
+      "ok": true
+    },
+    {
+      "name": "发布者可以查看自己进行中的订单",
+      "ok": true
+    },
+    {
+      "name": "进行中订单展示跑腿员信息",
+      "ok": true
+    },
+    {
+      "name": "进行中订单详情展示联系方式",
+      "ok": true
+    },
+    {
+      "name": "订单进度时间线包含已接单节点",
+      "ok": true
+    },
+    {
+      "name": "消息中心入口显示未读角标",
+      "ok": true
+    },
+    {
+      "name": "消息中心展示订单状态通知",
+      "ok": true
+    },
+    {
+      "name": "进入消息中心后未读自动清零",
+      "ok": true
+    },
+    {
+      "name": "返回个人中心后未读角标消失",
+      "ok": true
+    },
+    {
+      "name": "个人中心显示全部已读",
+      "ok": true
+    },
+    {
+      "name": "发布的新订单编号有效",
+      "ok": true
+    },
+    {
+      "name": "整个过程没有浏览器脚本错误",
+      "ok": true
+    }
+  ],
+  "passed": 48,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "createdAt": "2026-12-22T16:32:23.973Z",
+  "durationMs": 39031
+}

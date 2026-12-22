@@ -1,0 +1,18 @@
+{
+  "name": "chengfeng-campus-runner-frontend",
+  "version": "1.0.1",
+  "private": true,
+  "description": "实验四 · 橙风校园跑腿小程序（前端）：原生微信小程序 + 本地 Mock API + H5 调试版",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test server/test/domain.test.js server/test/api.test.js",
+    "check": "node scripts/check-miniprogram.mjs",
+    "e2e": "node tools/e2e.mjs",
+    "report": "node scripts/build_report_text.mjs",
+    "assets": "python scripts/make_assets.py",
+    "diagrams": "python scripts/make_diagrams.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

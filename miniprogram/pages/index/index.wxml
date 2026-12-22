@@ -1,0 +1,130 @@
+<view class="page home-page">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在看看校园里有什么…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">首页加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="home-top">
+      <view class="topbar">
+        <view class="brand-lockup">
+          <text class="brand-eyebrow">CAMPUS ERRAND · 福师院</text>
+          <view class="brand-title">橙风<text class="brand-accent">跑腿</text></view>
+        </view>
+        <view class="role-pill" bindtap="onProfileTap" hover-class="tap-hover">
+          <text class="role-icon">{{roleIcon}}</text>
+          <text>{{roleLabel}}</text>
+          <text class="role-switch-hint">切换</text>
+        </view>
+      </view>
+
+      <view class="hero-card">
+        <view class="hero-glow hero-glow-a"></view>
+        <view class="hero-glow hero-glow-b"></view>
+        <view class="hero-loc">
+          <text>📍 东区宿舍 3 号楼</text>
+          <text class="hero-loc-sub">校内 · 约 1.6km</text>
+        </view>
+        <view class="hero-title">校园最后一公里<text class="hero-title-accent">交给我。</text></view>
+        <text class="hero-sub">快递代取 · 餐饮代买 · 材料代送</text>
+        <view class="hero-actions">
+          <view class="hero-cta" bindtap="onPublishTap" hover-class="tap-hover">发布需求 ＋</view>
+          <text class="hero-note">平均 6 分钟被接单</text>
+        </view>
+        <view class="hero-art">
+          <text class="art-box">📦</text>
+          <text class="art-drink">🧋</text>
+          <text class="art-paper">📄</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="type-section">
+      <view class="section-head">
+        <view>
+          <text class="section-head-title">想找人帮什么？</text>
+          <text class="section-head-sub">选一个类型，30 秒发布需求</text>
+        </view>
+      </view>
+      <view class="type-grid">
+        <view
+          wx:for="{{types}}"
+          wx:key="key"
+          class="type-card"
+          data-type="{{item.key}}"
+          bindtap="onTypeTap"
+          hover-class="tap-hover"
+        >
+          <view class="type-icon type-tone-{{item.tone}}">{{item.emoji}}</view>
+          <view class="type-copy">
+            <text class="type-label">{{item.label}}</text>
+            <text class="type-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-active-section">
+      <view class="section-head section-head-padded">
+        <view>
+          <text class="section-head-title">进行中的订单</text>
+          <text class="section-head-sub">发布后在这里看进度</text>
+        </view>
+        <text class="text-link" bindtap="onOrdersTap">全部订单 ›</text>
+      </view>
+
+      <block wx:if="{{activeOrders.length}}">
+        <order-card
+          wx:for="{{activeOrders}}"
+          wx:key="id"
+          order="{{item}}"
+          show-actions="{{false}}"
+          bind:open="onOrderOpen"
+        />
+      </block>
+      <view wx:else class="empty-hint-card">
+        <text class="empty-hint-emoji">🛵</text>
+        <view class="empty-hint-copy">
+          <text>暂时没有进行中的订单</text>
+          <text>发一个需求，让顺路的同学帮你</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="hall-card" bindtap="onHallTap" hover-class="tap-hover">
+      <text class="hall-icon">🏃</text>
+      <view class="hall-copy">
+        <text class="hall-title">接单大厅</text>
+        <text class="hall-sub">{{summary.pendingHallCount}} 单待接 · 顺路赚杯奶茶钱</text>
+      </view>
+      <text class="hall-cta">去接单 ›</text>
+    </view>
+
+    <view class="shortcut-row">
+      <view class="shortcut-card" bindtap="onOrdersTap" hover-class="tap-hover">
+        <text class="shortcut-icon">📋</text>
+        <view class="shortcut-copy">
+          <text class="shortcut-title">我的发布</text>
+          <text class="shortcut-sub">{{summary.publishedCount}} 单</text>
+        </view>
+      </view>
+      <view class="shortcut-card" bindtap="onMessagesTap" hover-class="tap-hover">
+        <text class="shortcut-icon">🔔</text>
+        <view class="shortcut-copy">
+          <text class="shortcut-title">消息通知</text>
+          <text class="shortcut-sub">{{summary.unreadCount ? summary.unreadCount + ' 条未读' : '暂无未读'}}</text>
+        </view>
+        <view class="unread-dot" wx:if="{{summary.unreadCount}}"></view>
+      </view>
+    </view>
+
+    <text class="home-footer">橙风跑腿 · 让校园里的每一步都顺路</text>
+  </block>
+</view>

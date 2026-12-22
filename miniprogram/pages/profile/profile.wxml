@@ -1,0 +1,123 @@
+<view class="page profile-page">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在打开个人中心…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">个人中心加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="profile-hero">
+      <view class="profile-glow"></view>
+      <view class="profile-topline">
+        <text class="profile-brand">橙风跑腿</text>
+        <text class="profile-version">v1.0.1</text>
+      </view>
+      <view class="profile-person">
+        <view class="profile-avatar">{{user.avatarEmoji}}</view>
+        <view class="profile-identity">
+          <text class="profile-name">{{user.nickname}}</text>
+          <text class="profile-sub">{{user.studentNo || '未填写学号'}}{{user.college ? ' · ' + user.college : ''}}</text>
+        </view>
+      </view>
+      <view class="profile-role-line">
+        <text class="profile-role-badge">{{roleIcon}} {{roleLabel}}</text>
+        <text class="profile-role-desc">{{isRunner ? '接单赚酬劳，帮助同学' : '发布需求，让顺路的同学帮忙'}}</text>
+      </view>
+    </view>
+
+    <view class="profile-body">
+      <view class="role-switch-card">
+        <view class="role-switch-head">
+          <text class="role-switch-title">当前身份</text>
+          <text class="role-switch-desc">{{isRunner ? '可以进入接单大厅接单、标记完成。' : '可以发布需求、管理订单和评价。'}}</text>
+        </view>
+        <view class="segmented compact">
+          <view
+            class="segmented-item {{!isRunner ? 'active' : ''}}"
+            data-role="USER"
+            bindtap="onSwitchRole"
+          >🎓 普通用户</view>
+          <view
+            class="segmented-item {{isRunner ? 'active' : ''}}"
+            data-role="RUNNER"
+            bindtap="onSwitchRole"
+          >🏃 跑腿员</view>
+        </view>
+      </view>
+
+      <view class="stats-card">
+        <view class="stat">
+          <text class="stat-value">{{summary.publishedCount}}</text>
+          <text class="stat-label">发布</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{summary.acceptedCount}}</text>
+          <text class="stat-label">接单</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value">{{summary.completedCount}}</text>
+          <text class="stat-label">完成</text>
+        </view>
+        <view class="stat">
+          <text class="stat-value {{summary.unreadCount ? 'accent' : ''}}">{{summary.unreadCount}}</text>
+          <text class="stat-label">未读</text>
+        </view>
+      </view>
+
+      <view class="menu-panel">
+        <view class="menu-row" bindtap="onMyPublished" hover-class="menu-hover">
+          <text class="menu-icon">📋</text>
+          <view class="menu-copy">
+            <text class="menu-title">我发布的订单</text>
+            <text class="menu-sub">{{summary.publishedCount}} 单</text>
+          </view>
+          <text class="menu-chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="onMyAccepted" hover-class="menu-hover">
+          <text class="menu-icon">🏃</text>
+          <view class="menu-copy">
+            <text class="menu-title">我接的单</text>
+            <text class="menu-sub">{{summary.acceptedCount}} 单</text>
+          </view>
+          <text class="menu-chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="onHall" hover-class="menu-hover">
+          <text class="menu-icon">🛵</text>
+          <view class="menu-copy">
+            <text class="menu-title">接单大厅</text>
+            <text class="menu-sub">{{summary.pendingHallCount}} 单待接</text>
+          </view>
+          <text class="menu-chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="onMessages" hover-class="menu-hover">
+          <text class="menu-icon">🔔</text>
+          <view class="menu-copy">
+            <text class="menu-title">消息通知</text>
+            <text class="menu-sub">{{summary.unreadCount ? summary.unreadCount + ' 条未读' : '全部已读'}}</text>
+          </view>
+          <view class="menu-badge" wx:if="{{summary.unreadCount}}">{{summary.unreadCount}}</view>
+          <text class="menu-chevron">›</text>
+        </view>
+        <view class="menu-row" bindtap="onAbout" hover-class="menu-hover">
+          <text class="menu-icon">ℹ️</text>
+          <view class="menu-copy">
+            <text class="menu-title">关于橙风跑腿</text>
+            <text class="menu-sub">实验四 · 校园跑腿前端</text>
+          </view>
+          <text class="menu-chevron">›</text>
+        </view>
+      </view>
+
+      <view class="profile-foot">
+        <text class="profile-foot-title">橙风跑腿 v1.0.1</text>
+        <text>原生微信小程序 + 本地 Mock API</text>
+      </view>
+    </view>
+  </block>
+</view>

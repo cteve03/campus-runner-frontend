@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "橙风跑腿",
+  "usingComponents": {
+    "order-card": "/components/order-card/order-card"
+  }
+}

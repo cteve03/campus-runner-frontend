@@ -1,0 +1,378 @@
+.home-page {
+  padding-bottom: 40rpx;
+}
+
+.home-top {
+  padding: 32rpx 36rpx 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 28rpx;
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.brand-eyebrow {
+  color: #B58467;
+  font-size: 19rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.brand-title {
+  font-size: 52rpx;
+  font-weight: 800;
+  letter-spacing: -2rpx;
+  line-height: 1.1;
+}
+
+.brand-accent {
+  color: #FF6B35;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  padding: 36rpx 34rpx 38rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF844D 0%, #FF6432 48%, #F14D1F 100%);
+  border-radius: 52rpx;
+  box-shadow: 0 30rpx 60rpx rgba(212, 84, 34, 0.24);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-glow-a {
+  top: -110rpx;
+  right: -100rpx;
+  width: 320rpx;
+  height: 320rpx;
+}
+
+.hero-glow-b {
+  right: 60rpx;
+  bottom: -140rpx;
+  width: 230rpx;
+  height: 230rpx;
+  background: rgba(255, 232, 178, 0.25);
+}
+
+.hero-loc {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+}
+
+.hero-loc-sub {
+  margin-left: 4rpx;
+  opacity: 0.8;
+  font-size: 19rpx;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  margin: 28rpx 0 14rpx;
+  max-width: 500rpx;
+  font-size: 60rpx;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -2rpx;
+  text-shadow: 0 6rpx 30rpx rgba(161, 49, 9, 0.16);
+}
+
+.hero-title-accent {
+  display: block;
+  color: #FFF0D2;
+}
+
+.hero-sub {
+  position: relative;
+  z-index: 2;
+  opacity: 0.88;
+  font-size: 23rpx;
+}
+
+.hero-actions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 80rpx;
+  padding: 0 32rpx;
+  color: #E95524;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  box-shadow: 0 14rpx 32rpx rgba(161, 49, 9, 0.18);
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.hero-note {
+  color: rgba(255, 255, 255, 0.83);
+  font-size: 20rpx;
+}
+
+.hero-art {
+  position: absolute;
+  right: 20rpx;
+  bottom: 4rpx;
+  z-index: 1;
+  width: 250rpx;
+  height: 250rpx;
+  pointer-events: none;
+}
+
+.hero-art text {
+  position: absolute;
+  display: block;
+  line-height: 1;
+}
+
+.art-box {
+  right: 10rpx;
+  bottom: 12rpx;
+  font-size: 130rpx;
+  transform: rotate(10deg);
+}
+
+.art-drink {
+  right: 128rpx;
+  bottom: 0;
+  font-size: 92rpx;
+  transform: rotate(-10deg);
+}
+
+.art-paper {
+  right: 4rpx;
+  bottom: 140rpx;
+  font-size: 68rpx;
+  transform: rotate(15deg);
+}
+
+.type-section {
+  padding: 38rpx 36rpx 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-bottom: 22rpx;
+}
+
+.section-head-padded {
+  padding: 0 36rpx;
+}
+
+.section-head-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 800;
+  letter-spacing: -0.5rpx;
+}
+
+.section-head-sub {
+  display: block;
+  margin-top: 6rpx;
+  color: #9B8C81;
+  font-size: 21rpx;
+}
+
+.text-link {
+  color: #E95524;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.type-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10rpx;
+}
+
+.type-card {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  width: calc(50% - 20rpx);
+  min-height: 150rpx;
+  margin: 0 10rpx 20rpx;
+  padding: 22rpx 18rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #F3E7DD;
+  border-radius: 38rpx;
+  box-shadow: 0 12rpx 36rpx rgba(120, 72, 36, 0.06);
+}
+
+.type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 26rpx;
+  font-size: 40rpx;
+}
+
+.type-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.type-label {
+  font-size: 26rpx;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.type-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #9B8C81;
+  font-size: 19rpx;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.home-active-section {
+  padding-top: 40rpx;
+}
+
+.hall-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 6rpx 36rpx 0;
+  padding: 28rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #2D211A, #4A3124);
+  border-radius: 42rpx;
+  box-shadow: 0 26rpx 50rpx rgba(55, 36, 24, 0.22);
+}
+
+.hall-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 84rpx;
+  height: 84rpx;
+  background: rgba(255, 180, 107, 0.15);
+  border-radius: 30rpx;
+  font-size: 48rpx;
+}
+
+.hall-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8rpx;
+  min-width: 0;
+}
+
+.hall-title {
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.hall-sub {
+  color: #D3BFAF;
+  font-size: 21rpx;
+}
+
+.hall-cta {
+  flex-shrink: 0;
+  color: #FFB16F;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.shortcut-row {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 36rpx 0;
+}
+
+.shortcut-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 16rpx;
+  padding: 22rpx;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1rpx solid #F3E7DD;
+  border-radius: 32rpx;
+}
+
+.shortcut-icon {
+  font-size: 40rpx;
+}
+
+.shortcut-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.shortcut-title {
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.shortcut-sub {
+  color: #9B8C81;
+  font-size: 20rpx;
+}
+
+.unread-dot {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 14rpx;
+  height: 14rpx;
+  background: #FF4D32;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6rpx rgba(255, 77, 50, 0.12);
+}
+
+.home-footer {
+  display: block;
+  padding: 40rpx 36rpx 0;
+  color: #B8ABA1;
+  font-size: 19rpx;
+  text-align: center;
+}

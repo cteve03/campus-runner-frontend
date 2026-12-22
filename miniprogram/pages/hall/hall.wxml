@@ -1,0 +1,56 @@
+<view class="page hall-page">
+  <view wx:if="{{loading}}" class="loading-box">
+    <view class="spinner"></view>
+    <text>正在打开接单大厅…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-box">
+    <text class="state-emoji">😥</text>
+    <text class="state-title">大厅加载失败</text>
+    <text class="state-desc">{{error}}</text>
+    <view class="btn btn-primary" bindtap="onRetry" hover-class="tap-hover">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="hall-intro">
+      <text class="hall-intro-icon">🏃</text>
+      <view class="hall-intro-copy">
+        <text class="hall-intro-title">{{isRunner ? '跑腿员模式已开启' : '先切换成跑腿员，再接单'}}</text>
+        <text class="hall-intro-sub">{{summary.pendingHallCount}} 单待接 · 接单后请按时完成</text>
+      </view>
+    </view>
+
+    <view class="role-note" wx:if="{{!isRunner}}">
+      <text class="role-note-icon">🎓</text>
+      <text class="role-note-text">当前为普通用户，暂不能接单。</text>
+      <view class="btn btn-primary btn-small" bindtap="onSwitchRunner" hover-class="tap-hover">{{switching ? '切换中…' : '切换为跑腿员'}}</view>
+    </view>
+    <view class="role-note role-note-runner" wx:else>
+      <text class="role-note-icon">✅</text>
+      <text class="role-note-text">当前身份：跑腿员。接单后可查看对方联系方式。</text>
+    </view>
+
+    <view class="list-toolbar">
+      <text>最新需求</text>
+      <text class="muted">共 {{summary.pendingHallCount}} 单</text>
+    </view>
+
+    <block wx:if="{{orders.length}}">
+      <order-card
+        wx:for="{{orders}}"
+        wx:key="id"
+        order="{{item}}"
+        bind:open="onOrderOpen"
+        bind:action="onCardAction"
+      />
+    </block>
+    <empty-state
+      wx:else
+      emoji="🏃"
+      title="大厅暂时没有新需求"
+      desc="等一会儿再来看看，或者自己发布一个需求。"
+      action-text="刷新看看"
+      bind:action="onRefresh"
+    />
+  </block>
+</view>

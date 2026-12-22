@@ -1,0 +1,12 @@
+<view class="action-bar" wx:if="{{actions.length}}">
+  <view class="action-bar-inner">
+    <view
+      wx:for="{{actions}}"
+      wx:key="key"
+      class="action-btn action-{{item.variant}}"
+      data-key="{{item.key}}"
+      bindtap="onTap"
+      hover-class="action-hover"
+    >{{item.label}}</view>
+  </view>
+</view>
